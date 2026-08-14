@@ -1,0 +1,26 @@
+{
+  "states": [
+    "NEW",
+    "CONTACTED",
+    "ENGAGED",
+    "INTERESTED",
+    "QUALIFIED",
+    "HANDOFF",
+    "NO_RESPONSE",
+    "OPTED_OUT",
+    "NOT_ELIGIBLE",
+    "CLOSED_WON",
+    "CLOSED_LOST",
+    "HUMAN_REVIEW"
+  ],
+  "example_transitions": [
+    {"from": "NEW", "event": "outreach_sent", "to": "CONTACTED"},
+    {"from": "CONTACTED", "event": "meaningful_reply", "to": "ENGAGED"},
+    {"from": "ENGAGED", "event": "intent_detected", "to": "INTERESTED"},
+    {"from": "INTERESTED", "event": "qualification_passed", "to": "QUALIFIED"},
+    {"from": "QUALIFIED", "event": "sales_handoff", "to": "HANDOFF"},
+    {"from": "CONTACTED", "event": "sequence_exhausted", "to": "NO_RESPONSE"},
+    {"from": "*", "event": "opt_out", "to": "OPTED_OUT"},
+    {"from": "*", "event": "requires_human_review", "to": "HUMAN_REVIEW"}
+  ]
+}
